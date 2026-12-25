@@ -460,3 +460,31 @@ html[lang^="zh"] .lg-title { line-height: 1.1; letter-spacing: -.01em; }
   .lg-issues h3, .lg-issues ol { font-size: 14.5px; }
   .lg-current { margin-top: 28px; font-size: 16px; }
 }
+
+/* ── home: real app screenshots, one large on the dynamic desktop section and one per feature card ── */
+.shot { margin: calc(44 * var(--u)) 0 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: calc(28 * var(--u)); box-shadow: 0 0 0 1px rgba(13, 13, 12, .08), 0 40px 70px -40px rgba(13, 13, 12, .45); }
+.shot figcaption { margin-top: calc(12 * var(--u)); font-size: calc(13.5 * var(--u)); color: var(--ink-3); text-align: right; }
+.spot-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(14 * var(--u)) calc(28 * var(--u)); margin: calc(32 * var(--u)) 0 0; padding: 0; list-style: none; }
+.spot-points li { display: flex; align-items: flex-start; gap: calc(12 * var(--u)); font-size: calc(16.5 * var(--u)); line-height: 1.45; }
+.spot-points svg { flex: none; width: calc(26 * var(--u)); height: calc(26 * var(--u)); padding: calc(5 * var(--u)); border-radius: 50%; background: rgba(var(--g), .3); }
+.spot-fine { margin: calc(18 * var(--u)) 0 0; font-size: calc(14.5 * var(--u)); line-height: 1.55; color: var(--ink-2); }
+.spot-fine a, .spot-more a { color: var(--ink); border-bottom: var(--line) solid var(--ink); padding-bottom: calc(1 * var(--u)); }
+.spot-more { margin: calc(28 * var(--u)) 0 0; font-size: calc(16.5 * var(--u)); font-weight: 500; }
+.card--shot { padding: 0; gap: 0; overflow: hidden; }
+.card-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #F3ECE2; }
+.card--shot h3 { margin: calc(24 * var(--u)) calc(28 * var(--u)) 0; }
+.card--shot p { margin: calc(12 * var(--u)) calc(28 * var(--u)) calc(28 * var(--u)); }
+
+@media (max-width: 760px) {
+  .shot { margin-top: 24px; }
+  .shot img { border-radius: 20px; }
+  .shot figcaption { margin-top: 8px; font-size: 12px; }
+  .spot-points { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
+  .spot-points li { gap: 10px; font-size: 15px; }
+  .spot-points svg { width: 20px; height: 20px; padding: 4px; }
+  .spot-fine { margin-top: 14px; font-size: 13.5px; }
+  .spot-more { margin-top: 20px; font-size: 15px; }
+  .card--shot h3 { margin: 18px 20px 0; }
+  .card--shot p { margin: 8px 20px 20px; }
+}
