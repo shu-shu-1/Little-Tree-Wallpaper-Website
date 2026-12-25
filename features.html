@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-title="f.title" data-desc="f.desc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features — Little Tree Wallpaper</title>
+<meta name="description" content="The open source wallpaper manager for Windows: wallpaper sources, search, favorites, a multi-layer editor, AI image generation, dynamic desktops and automation.">
+<meta name="theme-color" content="#F8DCC7">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preload" href="fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="pal-browse">
+
+<header class="hero hero--page">
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  1.4 1.4 1.4 0 -1.1"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain)"/>
+  </svg>
+
+  <nav class="nav" aria-label="Main" data-i18n-aria="nav.label">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="30" height="30"><span data-i18n="brand">Little Tree Wallpaper</span></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <details class="menu">
+          <summary><span data-i18n="nav.product">Product</span><svg class="chev" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.75 8.5 10.75l4-4"/></svg></summary>
+          <div class="menu-panel">
+            <a href="features.html" data-i18n="m.features">Features</a>
+            <a href="download.html" data-i18n="m.download">Download</a>
+            <a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases" target="_blank" rel="noopener" data-i18n="m.releases">Releases</a>
+            <a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next" target="_blank" rel="noopener" data-i18n="m.source">Source code</a>
+          </div>
+        </details>
+        <details class="menu">
+          <summary><span data-i18n="nav.dev">Developers</span><svg class="chev" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.75 8.5 10.75l4-4"/></svg></summary>
+          <div class="menu-panel">
+            <a href="developers.html" data-i18n="m.dev">Overview</a>
+            <a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/plugin/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/plugin/" target="_blank" rel="noopener" data-i18n="m.plugin">Plugin development</a>
+            <a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/theme/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/theme/" target="_blank" rel="noopener" data-i18n="m.theme">Theme system</a>
+            <a data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/source/" target="_blank" rel="noopener" data-i18n="m.sources">Wallpaper sources</a>
+          </div>
+        </details>
+        <details class="menu">
+          <summary><span data-i18n="nav.docs">Docs</span><svg class="chev" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.75 8.5 10.75l4-4"/></svg></summary>
+          <div class="menu-panel">
+            <a href="docs.html" data-i18n="m.docs">Docs hub</a>
+            <a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/user/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/user/" target="_blank" rel="noopener" data-i18n="m.guide">User guide</a>
+            <a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/" target="_blank" rel="noopener" data-i18n="m.home">Documentation</a>
+          </div>
+        </details>
+        <a class="nav-link" href="about.html" data-i18n="nav.about">About</a>
+      </div>
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <a class="cta" href="download.html" data-i18n="cta">Download</a>
+      <details class="burger">
+        <summary aria-label="Menu" data-i18n-aria="nav.menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.5 7.5h15M4.5 12h15M4.5 16.5h15"/></svg></summary>
+        <div class="burger-panel">
+          <a href="features.html" data-i18n="m.features">Features</a>
+          <a href="download.html" data-i18n="m.download">Download</a>
+          <a href="developers.html" data-i18n="m.dev">Overview</a>
+          <a href="docs.html" data-i18n="m.docs">Docs hub</a>
+          <a href="about.html" data-i18n="nav.about">About</a>
+          <a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases" target="_blank" rel="noopener" data-i18n="m.releases">Releases</a>
+          <a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next" target="_blank" rel="noopener" data-i18n="m.source">Source code</a>
+        </div>
+      </details>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <h1 class="headline headline--page"><span class="line1"><span class="ico i-browse"><img src="assets/icon-browse.webp" alt=""><i></i></span><span data-i18n="f.h1a">All your walls</span></span><span class="line2" data-i18n="f.h1b">in one place</span></h1>
+    <p class="lead" data-i18n="f.lead">From finding wallpapers to making them and automating your desktop: everything wallpaper-related lives in one local app, with no account required.</p>
+  </div>
+</header>
+
+<main class="page">
+  <div class="notch">
+    <svg class="notch-desk" viewBox="0 0 1440 62" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF6EF" d="M0 62 H1062 C1092 62 1098 54 1116 34 C1138 9 1146 1 1178 1 H1440 V62 Z"/></svg>
+    <svg class="notch-phone" viewBox="0 0 760 62" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF6EF" d="M0 62 H250 C292 62 300 54 324 34 C354 9 364 1 410 1 H760 V62 Z"/></svg>
+    <span class="hint" data-i18n="hint">↓ Scroll to learn more</span>
+  </div>
+
+  <section class="section" id="find">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="f.s1.eyebrow">Find &amp; keep</p>
+      <h2 class="h2" data-i18n="f.s1.title">Browse, search, organize</h2>
+      <p class="lead" data-i18n="f.s1.lead">Six built-in sources and your own custom ones, search across the web, and a favorites system that keeps everything organized.</p>
+      <div class="grid grid--3">
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="m6 16 4-4 3.5 3.5 2-2 3.5 3.5"/><circle cx="9" cy="9" r="1.3"/></svg></span>
+          <h3 data-i18n="f.c1.t">Multiple wallpaper sources</h3>
+          <p data-i18n="f.c1.p">Browse six built-in sources — daily wallpapers, photography and illustration — plus custom sources you add yourself.</p>
+        </article>
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg></span>
+          <h3 data-i18n="f.c2.t">Image search &amp; sniffing</h3>
+          <p data-i18n="f.c2.p">Search images from several providers, or extract usable images directly from web pages.</p>
+        </article>
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-9.6A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.5 2.4c0 5.2-7.5 9.6-7.5 9.6Z"/></svg></span>
+          <h3 data-i18n="f.c3.t">Favorites &amp; organization</h3>
+          <p data-i18n="f.c3.p">Manage wallpapers with favorite folders, tags and history. Import and export favorite packs, and localize remote resources.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="make">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="f.s2.eyebrow">Make &amp; run</p>
+      <h2 class="h2" data-i18n="f.s2.title">Create, generate, animate, automate</h2>
+      <p class="lead" data-i18n="f.s2.lead">A multi-layer canvas for your own compositions, AI image generation with the provider of your choice, a dynamic desktop and visual automation.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/></svg></span>
+          <h3 data-i18n="f.c4.t">Wallpaper creation</h3>
+          <p data-i18n="f.c4.p">Compose text, images, shapes, gradients and filters on a multi-layer canvas. Save .ltwp projects or export PNG and JPEG.</p>
+        </article>
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5c.6 4.4 3 6.8 7.5 7.5-4.5.7-6.9 3.1-7.5 7.5-.6-4.4-3-6.8-7.5-7.5 4.5-.7 6.9-3.1 7.5-7.5Z"/><path d="M18.5 15c.2 1.7 1 2.5 2.5 2.7-1.5.2-2.3 1-2.5 2.7-.2-1.7-1-2.5-2.5-2.7 1.5-.2 2.3-1 2.5-2.7Z"/></svg></span>
+          <h3 data-i18n="f.c5.t">AI image generation</h3>
+          <p data-i18n="f.c5.p">Generate images with the built-in AI service, a range of model providers or any OpenAI-compatible image endpoint.</p>
+        </article>
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2.5"/><path d="M8.5 20h7M12 16.5V20"/><path d="m10.5 8.3 3.5 2.2-3.5 2.2V8.3Z"/></svg></span>
+          <h3 data-i18n="f.c6.t">Dynamic desktop</h3>
+          <p data-i18n="f.c6.p">Create dynamic scenes from local videos, images, folders or favorites, with clock, date, sticky-note and other desktop widgets. Windows only.</p>
+        </article>
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <h3 data-i18n="f.c7.t">Visual automation</h3>
+          <p data-i18n="f.c7.p">Switch wallpapers or run combined actions on app launch, on an interval or at a daily time, using simple, block-based or node-graph modes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="extend">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="f.s3.eyebrow">Shape &amp; extend</p>
+      <h2 class="h2" data-i18n="f.s3.title">Restyle, install, extend</h2>
+      <p class="lead" data-i18n="f.s3.lead">Themes restyle the whole interface, the store delivers themes, sources and plugins, and plugins can extend almost anything — all from a local app.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg></span>
+          <h3 data-i18n="f.c8.t">Theme system</h3>
+          <p data-i18n="f.c8.p">Customize light and dark semantic colors, the app background, fonts and CSS. Import and export themes.</p>
+        </article>
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5h14l-1 11H6l-1-11Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></span>
+          <h3 data-i18n="f.c9.t">Resource store</h3>
+          <p data-i18n="f.c9.p">Browse and install themes, wallpaper sources and plugins from the built-in store, with official and custom store sources. Downloads are size-checked and SHA-256 verified.</p>
+        </article>
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5v4M15 3.5v4"/><path d="M6.5 7.5h11v4a5.5 5.5 0 0 1-11 0v-4Z"/><path d="M12 17v3.5"/></svg></span>
+          <h3 data-i18n="f.c10.t">Plugin system</h3>
+          <p data-i18n="f.c10.p">Extend pages, navigation, resource pages, theme variables and dynamic desktop widgets with Python plugins.</p>
+        </article>
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>
+          <h3 data-i18n="f.c11.t">Runs locally</h3>
+          <p data-i18n="f.c11.p">The app runs on your machine: the interface is a desktop window, and the backend only listens on a local port protected by a per-launch token.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="f.s4.eyebrow">Before you start</p>
+      <h2 class="h2" data-i18n="f.s4.title">Know the limits before you start</h2>
+      <p class="lead" data-i18n="f.s4.lead">Dynamic desktops, automation and extensions are powerful, and each comes with clear conditions.</p>
+      <ul class="notes">
+        <li><b data-i18n="f.n1.t">Dynamic desktops are Windows-only</b><span data-i18n="f.n1.p">The current implementation relies on undocumented Explorer desktop window behavior; Windows updates or Explorer state changes may affect compatibility.</span></li>
+        <li><b data-i18n="f.n2.t">Automation depends on the app process</b><span data-i18n="f.n2.p">Scheduled tasks run only while Little Tree Wallpaper is running; the “app launch” trigger is not the same as OS autostart.</span></li>
+        <li><b data-i18n="f.n3.t">Import advanced automations carefully</b><span data-i18n="f.n3.p">Advanced nodes can execute programs, read and write files, open URLs or trigger system power actions. Only import automations from trusted sources.</span></li>
+        <li><b data-i18n="f.n4.t">Plugins are not sandboxed</b><span data-i18n="f.n4.p">Plugin Python code runs with the same current-user permissions as the app. There is no digital signing or publisher authentication today; only install trusted, auditable plugins.</span></li>
+        <li><b data-i18n="f.n5.t">Themes deserve the same trust</b><span data-i18n="f.n5.p">Theme CSS applies to the entire interface, and remote media or fonts may issue network requests. Only import trusted themes.</span></li>
+        <li><b data-i18n="f.n6.t">Online content comes from third parties</b><span data-i18n="f.n6.p">Content, APIs, rate limits and regional availability can change at any time. Respect each source site’s terms and confirm copyright before using or redistributing images.</span></li>
+        <li><b data-i18n="f.n7.t">Store content comes from third parties</b><span data-i18n="f.n7.p">Themes, wallpaper sources and plugins in the store are provided by their authors. Verify trustworthiness before installing.</span></li>
+        <li><b data-i18n="f.n8.t">Wallpapers are for personal use</b><span data-i18n="f.n8.p">Wallpaper content comes from third-party APIs. Downloads are limited to personal, non-commercial use; do not resell or redistribute them.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="band">
+        <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+        <h2 class="h2" data-i18n="f.band.title">Try it on your desktop</h2>
+        <p class="lead" data-i18n="f.band.lead">Windows 10/11, free and open source, no account required.</p>
+        <div class="stores">
+          <a class="btn btn--primary" href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.5M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/></svg><span data-i18n="btn.download">Download for Windows</span></a>
+          <a class="btn" href="docs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.2 5.2 8 4.7 5 5v13c3-.3 5.2.2 7 1.5 1.8-1.3 4-1.8 7-1.5V5c-3-.3-5.2.2-7 1.5Z"/><path d="M12 6.5v13"/></svg><span data-i18n="btn.docs">Read the docs</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="30" height="30"><span data-i18n="brand">Little Tree Wallpaper</span></a>
+        <p data-i18n="foot.tagline">Open source desktop wallpaper manager for Windows 10/11.</p>
+      </div>
+      <div>
+        <h4 data-i18n="nav.product">Product</h4>
+        <ul>
+          <li><a href="features.html" data-i18n="m.features">Features</a></li>
+          <li><a href="download.html" data-i18n="m.download">Download</a></li>
+          <li><a href="legacy.html" data-i18n="m.legacy">Older versions</a></li>
+          <li><a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases" target="_blank" rel="noopener" data-i18n="m.releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav.dev">Developers</h4>
+        <ul>
+          <li><a href="developers.html" data-i18n="m.dev">Overview</a></li>
+          <li><a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/plugin/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/plugin/" target="_blank" rel="noopener" data-i18n="m.plugin">Plugin development</a></li>
+          <li><a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/theme/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/theme/" target="_blank" rel="noopener" data-i18n="m.theme">Theme system</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav.docs">Docs</h4>
+        <ul>
+          <li><a href="docs.html" data-i18n="m.docs">Docs hub</a></li>
+          <li><a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/user/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/user/" target="_blank" rel="noopener" data-i18n="m.guide">User guide</a></li>
+          <li><a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/" target="_blank" rel="noopener" data-i18n="m.home">Documentation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav.about">About</h4>
+        <ul>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/issues" target="_blank" rel="noopener" data-i18n="m.issues">Issue tracker</a></li>
+          <li><a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next" target="_blank" rel="noopener" data-i18n="m.source">Source code</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="foot.license">© 2026 Little Tree Studio. Licensed under AGPL-3.0.</span>
+      <span data-i18n="foot.beta">Version 2.0 is in beta and not recommended for critical production use.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

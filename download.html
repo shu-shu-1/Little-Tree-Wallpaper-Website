@@ -1,1106 +1,275 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-
+<!doctype html>
+<html lang="en" data-title="dl.title" data-desc="dl.desc">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="renderer" content="webkit" />
-    <title>下载中心 - 小树壁纸</title>
-
-    <!-- mdui 2.0 CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/mdui@2/mdui.css">
-    <!-- Filled -->
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-
-    <!-- Outlined -->
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
-    <style>
-        .hero-section {
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.1)" points="0,1000 1000,0 1000,1000"/><polygon fill="rgba(255,255,255,0.05)" points="0,1000 1000,800 0,800"/></svg>');
-            pointer-events: none;
-        }
-
-        .download-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            height: 100%;
-            position: relative;
-        }
-
-        /* 调整下载对话框中卡片内容的内边距，避免图标与按钮贴近边缘 */
-        .download-card .mdui-card-content {
-            padding: 40px 40px 48px;
-            /* 增加上下与底部留白 */
-        }
-
-        /* 对话框里的平台图标与标题间距优化 */
-        .download-card .platform-icon {
-            margin-top: 4px;
-            margin-bottom: 20px;
-        }
-
-        /* 下载按钮与底部保持距离 */
-        .download-card .version-download-btn {
-            margin-top: 8px;
-        }
-
-        /* 小屏幕下略微收紧水平内边距 */
-        @media (max-width: 480px) {
-            .download-card .mdui-card-content {
-                padding: 32px 28px 40px;
-            }
-        }
-
-        .download-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .version-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            height: 100%;
-            position: relative;
-        }
-
-        .version-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-        }
-
-        .platform-icon {
-            font-size: 64px;
-            margin-bottom: 16px;
-            color: var(--mdui-color-primary);
-        }
-
-        .section-padding {
-            padding: 80px 0;
-        }
-
-        .text-gradient {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .version-badge {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-        }
-
-        .download-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin: 32px 0;
-        }
-
-        .version-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-            margin: 32px 0;
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 16px;
-            margin: 24px 0;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .mdui-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .mirror-buttons {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 16px;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: center;
-            padding: 8px 0;
-        }
-
-        .feature-item mdui-icon {
-            margin-right: 8px;
-            color: var(--mdui-color-primary);
-        }
-
-        /* 版本 Tabs 样式 */
-        .version-header-block {
-            margin-bottom: 48px;
-        }
-
-        .version-sub {
-            margin-top: 16px;
-            opacity: .7;
-        }
-
-        .version-panel {
-            display: flex;
-            gap: 48px;
-            align-items: stretch;
-            flex-wrap: wrap;
-        }
-
-        .version-panel-left {
-            flex: 1 1 420px;
-            max-width: 720px;
-        }
-
-        .version-panel-right {
-            width: 320px;
-            flex: 1 1 280px;
-        }
-
-        .version-desc {
-            margin: 16px 0 28px;
-            opacity: .75;
-        }
-
-        .version-feature-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 12px 20px;
-            margin-bottom: 32px;
-        }
-
-        .vf-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: .95rem;
-        }
-
-        .version-actions mdui-button+mdui-button {
-            margin-left: 12px;
-        }
-
-        .stats-card {
-            padding: 24px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-
-        .s-item {
-            text-align: center;
-            background: var(--mdui-color-surface-container);
-            padding: 16px 12px;
-            border-radius: 16px;
-        }
-
-        .s-val {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--mdui-color-primary);
-        }
-
-        .s-label {
-            opacity: .65;
-            margin-top: 4px;
-            font-size: .75rem;
-        }
-
-        @media (max-width:900px) {
-            .version-panel {
-                flex-direction: column;
-            }
-
-            .version-panel-right {
-                width: 100%;
-            }
-
-            .version-actions {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 12px;
-            }
-
-            .version-actions mdui-button+mdui-button {
-                margin-left: 0;
-            }
-        }
-
-        @media (orientation:portrait) {
-            .version-actions mdui-button {
-                min-height: 44px;
-            }
-        }
-
-        /* 横屏优化 */
-        @media (orientation: landscape) and (max-width: 1024px) {
-            .hero-section {
-                min-height: 50vh;
-                padding: 40px 0;
-            }
-
-            .hero-section h1 {
-                font-size: 3rem;
-            }
-
-            .hero-section .mdui-typo-headline-small {
-                font-size: 1.5rem;
-            }
-
-            .download-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px;
-            }
-
-            .version-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px;
-            }
-
-            .mdui-container {
-                padding: 0 16px;
-            }
-
-            .section-padding {
-                padding: 60px 0;
-            }
-
-            .mirror-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-
-        /* 横屏小屏幕优化 */
-        @media (orientation: landscape) and (max-width: 768px) {
-            .hero-section {
-                min-height: 40vh;
-                padding: 30px 0;
-            }
-
-            .hero-section h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-section .mdui-typo-headline-small {
-                font-size: 1.25rem;
-            }
-
-            .section-padding {
-                padding: 40px 0;
-            }
-
-            .mdui-top-app-bar {
-                --mdui-top-app-bar-height: 56px;
-            }
-
-            .download-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            .version-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            .feature-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-        }
-
-        /* 竖屏优化 */
-        @media (orientation: portrait) {
-            .hero-section {
-                min-height: 40vh;
-                padding: 60px 0;
-            }
-
-            .hero-section h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero-section .mdui-typo-headline-small {
-                font-size: 1.25rem;
-            }
-
-            .download-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .version-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .mdui-col-sm-6 {
-                width: 100%;
-            }
-
-            .mirror-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-
-        /* 更好的触摸体验 */
-        @media (hover: none) and (pointer: coarse) {
-
-            .download-card:hover,
-            .version-card:hover {
-                transform: none;
-                box-shadow: none;
-            }
-
-            .download-card:active,
-            .version-card:active {
-                transform: scale(0.98);
-            }
-
-            .mdui-button {
-                min-height: 48px;
-            }
-        }
-
-        /* 横屏时的导航优化 */
-        @media (orientation: landscape) and (max-height: 500px) {
-            .mdui-top-app-bar {
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                z-index: 1000;
-            }
-
-            .mdui-layout-main {
-                padding-top: 56px;
-            }
-
-            .hero-section {
-                min-height: 100vh;
-                display: flex;
-                align-items: center;
-            }
-
-            .hero-section .mdui-container {
-                padding-top: 20px;
-            }
-        }
-
-        /* 防止横屏时内容溢出 */
-        @media (orientation: landscape) and (max-width: 1024px) {
-            body {
-                overflow-x: hidden;
-            }
-
-            .mdui-row-gap {
-                margin: 0 -8px;
-            }
-
-            .mdui-col-sm-6,
-            .mdui-col-md-3,
-            .mdui-col-md-4 {
-                padding: 0 8px;
-            }
-        }
-
-        /* 更好的响应式间距 */
-        .section-padding {
-            padding: clamp(40px, 8vw, 80px) 0;
-        }
-
-        /* 横屏时的按钮布局优化 */
-        @media (orientation: landscape) {
-            .hero-section .mdui-row-gap {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 16px;
-                justify-content: center;
-            }
-
-            .hero-section .mdui-col-sm-6 {
-                flex: 0 0 auto;
-                width: auto;
-                min-width: 200px;
-            }
-        }
-
-        /* 大屏幕优化 */
-        @media (min-width: 1200px) {
-            .hero-section {
-                min-height: 60vh;
-            }
-
-            .hero-section h1 {
-                font-size: 3.5rem;
-            }
-
-            .download-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-
-            .version-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        /* 小屏幕优化 */
-        @media (max-width: 480px) {
-            .hero-section h1 {
-                font-size: 2rem;
-            }
-
-            .hero-section .mdui-typo-headline-small {
-                font-size: 1.1rem;
-            }
-
-            .mdui-container {
-                padding: 0 16px;
-            }
-
-            .section-padding {
-                padding: 40px 0;
-            }
-
-            .feature-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-        }
-
-        /* 下载页面特定的横屏优化 */
-        @media (orientation: landscape) and (max-width: 1024px) {
-            .download-card {
-                padding: 20px;
-            }
-
-            .version-card {
-                padding: 20px;
-            }
-
-            .platform-icon {
-                font-size: 48px;
-            }
-
-            .download-card h3,
-            .version-card h3 {
-                font-size: 1.25rem;
-            }
-        }
-
-        /* 安装指南横向 & 样式增强 */
-        .install-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 32px;
-        }
-
-        .install-item {
-            width: 100%;
-        }
-
-        @media (min-width:900px) {
-            .install-item {
-                width: calc(50% - 16px);
-            }
-        }
-
-        @media (min-width:1400px) {
-            .install-item {
-                width: calc(25% - 24px);
-            }
-        }
-
-        .install-card-inner {
-            padding: 32px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .install-head {
-            display: flex;
-            align-items: center;
-            margin-bottom: 24px;
-        }
-
-        .install-icon {
-            font-size: 48px;
-            color: var(--mdui-color-primary);
-            margin-right: 16px;
-        }
-
-        .install-steps {
-            margin: 0 0 24px;
-            padding-left: 20px;
-            line-height: 1.65;
-        }
-
-        .install-steps li {
-            margin-bottom: 4px;
-        }
-
-        .install-actions {
-            margin-top: auto;
-        }
-
-        /* 竖屏按钮统一高度修复 */
-        @media (orientation:portrait) {
-
-            mdui-button.cta-primary-btn,
-            .download-grid mdui-button,
-            .version-download-btn,
-            .mirror-buttons mdui-button {
-                min-height: 44px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download — Little Tree Wallpaper</title>
+<meta name="description" content="Download Little Tree Wallpaper Next for Windows 10/11. Choose the stable or beta channel and the fastest download route.">
+<meta name="theme-color" content="#E9EBE0">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preload" href="fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
+<body class="pal-automate">
 
-<body>
-    <!-- 顶部导航栏 -->
-    <mdui-top-app-bar>
-        <mdui-button-icon icon="arrow_back" href="/" target="_self" variant="text"></mdui-button-icon>
-        <mdui-top-app-bar-title>小树壁纸 - 下载中心</mdui-top-app-bar-title>
-        <div style="flex-grow: 1"></div>
+<header class="dl-top">
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  1.4 1.4 1.4 0 -1.1"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain)"/>
+  </svg>
 
-        <!-- 导航链接 -->
-        <!-- <mdui-button href="index.html">首页</mdui-button>
-        <mdui-button href="index.html#features">功能特性</mdui-button>
-        <mdui-button href="https://github.com/shu-shu-1/Little-Tree-Wallpaper-Next-Flet" target="_blank">
-            <mdui-icon name="star"></mdui-icon>
-            GitHub
-        </mdui-button> -->
-
-        <!-- 主题切换 -->
-        <mdui-button-icon icon="brightness_6" onclick="toggleTheme()" id="theme-toggle">
-        </mdui-button-icon>
-    </mdui-top-app-bar>
-
-    <!-- 侧边抽屉导航 -->
-    <!-- <mdui-navigation-drawer id="drawer" close-on-overlay-click>
-        <mdui-list>
-            <mdui-list-item href="index.html">首页</mdui-list-item>
-            <mdui-list-item href="index.html#features">功能特性</mdui-list-item>
-            <mdui-list-item href="https://github.com/shu-shu-1/Little-Tree-Wallpaper-Next-Flet" target="_blank">GitHub</mdui-list-item>
-        </mdui-list>
-    </mdui-navigation-drawer> -->
-
-    <!-- 主要内容 -->
-    <mdui-layout-main>
-        <!-- Hero 区域 -->
-        <section class="hero-section">
-            <div class="mdui-container">
-                <h1 class="mdui-typo-display-large">下载中心</h1>
-                <p class="mdui-typo-headline-small" style="margin: 24px 0; opacity: 0.9;">
-                    选择最适合您的版本和平台
-                </p>
-                <p class="mdui-typo-body-large" style="opacity: 0.8; margin-bottom: 32px;">
-                    完全开源免费，支持多平台，定期更新
-                </p>
-            </div>
-        </section>
-
-        <!-- 版本对比 -->
-        <!-- 版本 Tabs 标准结构 -->
-        <section class="section-padding" id="versions">
-            <div class="mdui-container">
-                <div class="text-center version-header-block">
-                    <h2 class="mdui-typo-display-medium text-gradient">版本选择</h2>
-                    <p class="mdui-typo-body-large version-sub">使用下方标签页切换不同渠道版本</p>
-                </div>
-
-                <mdui-tabs variant="secondary" value="stable" full-width id="versionTabs">
-                    <mdui-tab value="stable" icon="shield">稳定版 5.1</mdui-tab>
-                    <mdui-tab value="beta" icon="science">测试版 6.0</mdui-tab>
-
-                    <mdui-tab-panel slot="panel" value="stable">
-                        <mdui-dialog fullscreen class="download-dialog-1" close-on-esc>
-                            <h1 class="mdui-typo-title">下载稳定版 5.1</h1>
-                            <p class="mdui-typo-body">请选择适合您操作系统的平台进行下载：</p>
-                            <div class="download-grid">
-                                <mdui-card class="download-card">
-                                    <div class="mdui-card-content text-center">
-                                        <mdui-icon class="platform-icon" name="desktop_windows"></mdui-icon>
-                                        <h3 class="mdui-typo-headline-small">Windows</h3>
-                                        <p class="mdui-typo-body-small" style="opacity: .75; margin: 8px 0 16px;">
-                                            适用于 x86-64 Windows 10/11 的安装包
-                                        </p>
-                                        <p class="mdui-typo-body-small" style="color: var(--mdui-color-error); font-weight: bold; margin-bottom: 12px;">
-                                            下载即代表同意 <a href="https://docs.zsxiaoshu.cn/terms/wallpaper/user_agreement/" target="_blank" style="color: inherit; text-decoration: underline;">用户协议</a>
-                                        </p>
-                                        <mdui-button variant="filled" icon="file_download"
-                                            href="https://github.com/shu-shu-1/Little-Tree-Wallpaper/releases/download/5/xiaoshu.wallpaper.5.1.windows.x64.setup.exe"
-                                            class="version-download-btn">下载</mdui-button>
-                                        <mdui-button variant="text" icon="router"
-                                            href="https://v6.gh-proxy.com/https://github.com/shu-shu-1/Little-Tree-Wallpaper/releases/download/5/xiaoshu.wallpaper.5.1.windows.x64.setup.exe">镜像</mdui-button>
-                                    </div>
-                                </mdui-card>
-                                <p>暂不支持其他平台</p>
-                            </div>
-
-                            <mdui-button onclick="document.querySelector('.download-dialog-1').open = false"
-                                slot="action" icon="close">关闭</mdui-button>
-                        </mdui-dialog>
-                        <div class="version-panel">
-                            <div class="version-panel-left">
-                                <h3 class="mdui-typo-headline-medium">5.1 稳定版</h3>
-                                <p class="mdui-typo-body-large version-desc">经过充分验证的稳定功能集合, 但功能较为基础</p>
-                                <div class="version-feature-list">
-                                    <div class="vf-item"><mdui-icon name="check_circle"></mdui-icon> 多源壁纸获取</div>
-                                    <div class="vf-item"><mdui-icon name="check_circle"></mdui-icon> 收藏管理</div>
-                                    <div class="vf-item"><mdui-icon name="check_circle"></mdui-icon> 自动更换</div>
-                                </div>
-                                <div class="version-actions">
-                                    <mdui-button variant="filled" icon="file_download"
-                                        onclick="document.querySelector('.download-dialog-1').open = true">
-                                        下载
-                                    </mdui-button>
-                                    <mdui-button variant="text" icon="code"
-                                        href="https://github.com/shu-shu-1/Little-Tree-Wallpaper/tree/5.1">源码</mdui-button>
-                                </div>
-                            </div>
-                            <div class="version-panel-right">
-                                <mdui-card class="stats-card">
-                                    <div class="stats-grid">
-                                        <div class="s-item">
-                                            <div class="s-val">3.1</div>
-                                            <div class="s-label">评分</div>
-                                        </div>
-                                        <div class="s-item">
-                                            <div class="s-val">600+</div>
-                                            <div class="s-label">下载</div>
-                                        </div>
-                                        <div class="s-item">
-                                            <div class="s-val">98%</div>
-                                            <div class="s-label">稳定性</div>
-                                        </div>
-                                        <div class="s-item">
-                                            <div class="s-val">仅漏洞</div>
-                                            <div class="s-label">支持</div>
-                                        </div>
-                                    </div>
-                                </mdui-card>
-                            </div>
-                        </div>
-                    </mdui-tab-panel>
-
-                    <mdui-tab-panel slot="panel" value="beta">
-                        <mdui-dialog fullscreen class="download-dialog-2" close-on-esc>
-                            <h1 class="mdui-typo-title">下载测试版 6.0</h1>
-                            <p class="mdui-typo-body">请选择适合您操作系统的平台进行下载：</p>
-                            <div class="download-grid">
-                                <mdui-card class="download-card">
-                                    <div class="mdui-card-content text-center">
-                                        <mdui-icon class="platform-icon" name="desktop_windows"></mdui-icon>
-                                        <h3 class="mdui-typo-headline-small">Windows</h3>
-                                        <p class="mdui-typo-body-small" style="opacity: .75; margin: 8px 0 16px;">
-                                            适用于 x86-64 Windows 10/11 的免安装程序
-                                        </p>
-                                        <p class="mdui-typo-body-small" style="color: var(--mdui-color-error); font-weight: bold; margin-bottom: 12px;">
-                                            下载即代表同意 <a href="https://docs.zsxiaoshu.cn/terms/wallpaper/user_agreement/" target="_blank" style="color: inherit; text-decoration: underline;">用户协议</a>
-                                        </p>
-                                        <mdui-button variant="filled" icon="file_download"
-                                            href="https://github.com/shu-shu-1/Little-Tree-Wallpaper/releases/download/6rc2/Little.Tree.Wallpaper.win.amd64.v6.0.0.rc2.zip"
-                                            class="version-download-btn">下载</mdui-button>
-                                        <mdui-button variant="text" icon="router"
-                                            href="https://v6.gh-proxy.com/https://github.com/shu-shu-1/Little-Tree-Wallpaper/releases/download/6rc2/Little.Tree.Wallpaper.win.amd64.v6.0.0.rc2.zip">镜像</mdui-button>
-                                    </div>
-                                </mdui-card>
-                                <p>暂不支持其他平台</p>
-                            </div>
-                            <mdui-button onclick="document.querySelector('.download-dialog-2').open = false"
-                                slot="action" icon="close">关闭</mdui-button>
-                        </mdui-dialog>
-                        <mdui-dialog close-on-esc close-on-overlay-click class="test-warning-1">
-                            <div class="mdui-prose">
-                                <h3>测试版已知问题</h3>
-                                <ul>
-                                    <li>
-                                        <p>
-                                            1. 快捷面板点击详情无反应
-                                        </p>
-                                    </li>
-                                    <li>
-                                        <p>
-                                            2. 在进入 设置-更新 页后快速切换页面会导致更新检查结果显示在其他设置页
-                                        </p>
-                                    </li>
-
-                                </ul>
-                            </div>
-                        </mdui-dialog>
-                        <div class="version-panel">
-                            <div class="version-panel-left">
-                                <h3 class="mdui-typo-headline-medium">6.0 测试版</h3>
-                                <p class="mdui-typo-body-large version-desc">包含尚在迭代中的新功能，可能存在少量问题。</p>
-                                <div class="version-feature-list">
-                                    <div class="vf-item"><mdui-icon name="check_circle"></mdui-icon> 更美观的界面</div>
-                                    <div class="vf-item"><mdui-icon name="check_circle"></mdui-icon> 脚本引擎支持</div>
-                                    <div class="vf-item"><mdui-icon name="check_circle"></mdui-icon> 性能优化</div>
-                                    <div class="vf-item"><mdui-icon name="check_circle"></mdui-icon> 更多壁纸源</div>
-                                    <div class="vf-item"><mdui-icon name="check_circle"></mdui-icon> 动态壁纸</div>
-                                </div>
-                                <div class="version-actions">
-                                    <mdui-button variant="filled" icon="file_download"
-                                        onclick="document.querySelector('.download-dialog-2').open = true">下载测试版</mdui-button>
-                                    <mdui-button variant="text" icon="code"
-                                        href="https://github.com/shu-shu-1/Little-Tree-Wallpaper">源码</mdui-button>
-                                    <mdui-button variant="text" icon="warning" onclick="document.querySelector('.test-warning-1').open = true">已知问题</mdui-button>
-                                </div>
-                            </div>
-                            <div class="version-panel-right">
-                                <mdui-card class="stats-card">
-                                    <div class="stats-grid">
-                                        <div class="s-item">
-                                            <div class="s-val">4.4</div>
-                                            <div class="s-label">评分</div>
-                                        </div>
-                                        <div class="s-item">
-                                            <div class="s-val">500+</div>
-                                            <div class="s-label">下载</div>
-                                        </div>
-                                        <div class="s-item">
-                                            <div class="s-val">85%</div>
-                                            <div class="s-label">稳定性</div>
-                                        </div>
-                                        <div class="s-item">
-                                            <div class="s-val">积极</div>
-                                            <div class="s-label">支持</div>
-                                        </div>
-                                    </div>
-                                </mdui-card>
-                            </div>
-                        </div>
-                    </mdui-tab-panel>
-
-                </mdui-tabs>
-            </div>
-        </section>
-
-        <!-- 平台下载板块已按要求移除 -->
-
-        <!-- 安装指南 -->
-        <section class="section-padding">
-            <div class="mdui-container">
-                <div class="text-center" style="margin-bottom: 64px;">
-                    <h2 class="mdui-typo-display-medium text-gradient">安装指南</h2>
-                    <p class="mdui-typo-body-large" style="margin-top: 16px; opacity: 0.7;">
-                        简单的安装步骤，快速开始使用
-                    </p>
-                </div>
-
-                <div class="mdui-row-gap install-grid" style="row-gap: 32px;">
-                    <!-- Windows 安装 -->
-                    <div class="mdui-col-md-6 install-item">
-                        <mdui-card class="install-card">
-                            <div class="install-card-inner">
-                                <div class="install-head">
-                                    <mdui-icon class="install-icon" name="desktop_windows"></mdui-icon>
-                                    <h3 class="mdui-typo-headline-medium">Windows 安装</h3>
-                                </div>
-                                <ol class="install-steps">
-                                    <li>下载 Windows 安装包 (.exe)</li>
-                                    <li>双击运行安装程序</li>
-                                    <li>按向导完成安装</li>
-                                    <li>启动应用并配置</li>
-                                </ol>
-                                <div class="install-actions">
-                                    <mdui-button variant="text" icon="help">查看详细教程</mdui-button>
-                                </div>
-                            </div>
-                        </mdui-card>
-                    </div>
-                    <!-- macOS 安装 -->
-                    <div class="mdui-col-md-6 install-item">
-                        <mdui-card class="install-card">
-                            <div class="install-card-inner">
-                                <div class="install-head">
-                                    <mdui-icon class="install-icon" name="desktop_mac"></mdui-icon>
-                                    <h3 class="mdui-typo-headline-medium">macOS 安装</h3>
-                                </div>
-                                <ol class="install-steps">
-                                    <li>下载 .dmg 安装包</li>
-                                    <li>打开并挂载镜像</li>
-                                    <li>拖拽到 应用程序 文件夹</li>
-                                    <li>首次运行通过 Gatekeeper</li>
-                                </ol>
-                                <div class="install-actions">
-                                    <mdui-button variant="text" icon="help">查看详细教程</mdui-button>
-                                </div>
-                            </div>
-                        </mdui-card>
-                    </div>
-                    <!-- Linux 安装 -->
-                    <div class="mdui-col-md-6 install-item">
-                        <mdui-card class="install-card">
-                            <div class="install-card-inner">
-                                <div class="install-head">
-                                    <mdui-icon class="install-icon" name="computer"></mdui-icon>
-                                    <h3 class="mdui-typo-headline-medium">Linux 安装</h3>
-                                </div>
-                                <ol class="install-steps">
-                                    <li>获取 AppImage / deb / rpm 包</li>
-                                    <li>为 AppImage 添加执行权限</li>
-                                    <li>或使用包管理器安装</li>
-                                    <li>运行并创建配置目录</li>
-                                </ol>
-                                <div class="install-actions">
-                                    <mdui-button variant="text" icon="code">命令示例</mdui-button>
-                                </div>
-                            </div>
-                        </mdui-card>
-                    </div>
-                    <!-- 源码运行 -->
-                    <div class="mdui-col-md-6 install-item">
-                        <mdui-card class="install-card">
-                            <div class="install-card-inner">
-                                <div class="install-head">
-                                    <mdui-icon class="install-icon" name="code"></mdui-icon>
-                                    <h3 class="mdui-typo-headline-medium">源码运行</h3>
-                                </div>
-                                <div class="install-content">
-                                    <p>我们建议使用uv来管理虚拟环境和运行小树壁纸
-                                        <br><br>使用源代码运行的版本可能不稳定
-                                        <br><br>请不要反馈非官方编译版本存在的问题
-                                    </p>
-                                </div>
-                                <div class="install-actions">
-                                    <mdui-button variant="text" icon="code">查看 README</mdui-button>
-                                </div>
-                            </div>
-                        </mdui-card>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </mdui-layout-main>
-
-    <!-- 页脚 -->
-    <footer style="background: var(--mdui-color-surface); padding: 48px 0; margin-top: 80px;">
-        <div class="mdui-container">
-            <div class="mdui-row-gap" style="row-gap: 24px;">
-                <div class="mdui-col-md-6">
-                    <h3 class="mdui-typo-headline-small">小树壁纸</h3>
-                    <p class="mdui-typo-body-medium" style="margin-top: 16px; opacity: 0.7;">
-                        智能壁纸管理软件，让您的桌面焕然一新
-                    </p>
-                    <div style="margin-top: 24px;">
-                        <mdui-button href="https://github.com/your-repo" target="_blank" variant="text" icon="code">
-                            GitHub
-                        </mdui-button>
-                        <mdui-button href="#" variant="text" icon="help">
-                            帮助文档
-                        </mdui-button>
-                        <mdui-button href="#" variant="text" icon="mail">
-                            联系我们
-                        </mdui-button>
-                    </div>
-                </div>
-
-                <div class="mdui-col-md-6">
-                    <h4 class="mdui-typo-title-medium">快速链接</h4>
-                    <div class="mdui-row-gap" style="row-gap: 16px; margin-top: 16px;">
-                        <div class="mdui-col-sm-6">
-                            <mdui-list>
-                                <mdui-list-item href="index.html">首页</mdui-list-item>
-                                <mdui-list-item href="index.html#features">功能特性</mdui-list-item>
-                                <mdui-list-item href="index.html#version-comparison">版本对比</mdui-list-item>
-                            </mdui-list>
-                        </div>
-                        <div class="mdui-col-sm-6">
-                            <mdui-list>
-                                <mdui-list-item href="#">安装指南</mdui-list-item>
-                                <mdui-list-item href="#">更新日志</mdui-list-item>
-                                <mdui-list-item href="#">问题反馈</mdui-list-item>
-                            </mdui-list>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <mdui-divider style="margin: 32px 0;"></mdui-divider>
-
-            <div class="text-center">
-                <p class="mdui-typo-body-medium" style="opacity: 0.7;">
-                    版权所有 © 2023-2025 小树工作室。保留部分权利。
-                </p>
-            </div>
+  <nav class="nav" aria-label="Main" data-i18n-aria="nav.label">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="30" height="30"><span data-i18n="brand">Little Tree Wallpaper</span></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <details class="menu">
+          <summary><span data-i18n="nav.product">Product</span><svg class="chev" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.75 8.5 10.75l4-4"/></svg></summary>
+          <div class="menu-panel">
+            <a href="features.html" data-i18n="m.features">Features</a>
+            <a href="download.html" data-i18n="m.download">Download</a>
+            <a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases" target="_blank" rel="noopener" data-i18n="m.releases">Releases</a>
+            <a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next" target="_blank" rel="noopener" data-i18n="m.source">Source code</a>
+          </div>
+        </details>
+        <details class="menu">
+          <summary><span data-i18n="nav.dev">Developers</span><svg class="chev" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.75 8.5 10.75l4-4"/></svg></summary>
+          <div class="menu-panel">
+            <a href="developers.html" data-i18n="m.dev">Overview</a>
+            <a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/plugin/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/plugin/" target="_blank" rel="noopener" data-i18n="m.plugin">Plugin development</a>
+            <a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/theme/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/theme/" target="_blank" rel="noopener" data-i18n="m.theme">Theme system</a>
+            <a data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/source/" target="_blank" rel="noopener" data-i18n="m.sources">Wallpaper sources</a>
+          </div>
+        </details>
+        <details class="menu">
+          <summary><span data-i18n="nav.docs">Docs</span><svg class="chev" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.75 8.5 10.75l4-4"/></svg></summary>
+          <div class="menu-panel">
+            <a href="docs.html" data-i18n="m.docs">Docs hub</a>
+            <a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/user/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/user/" target="_blank" rel="noopener" data-i18n="m.guide">User guide</a>
+            <a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/" target="_blank" rel="noopener" data-i18n="m.home">Documentation</a>
+          </div>
+        </details>
+        <a class="nav-link" href="about.html" data-i18n="nav.about">About</a>
+      </div>
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <a class="cta" href="download.html" data-i18n="cta">Download</a>
+      <details class="burger">
+        <summary aria-label="Menu" data-i18n-aria="nav.menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.5 7.5h15M4.5 12h15M4.5 16.5h15"/></svg></summary>
+        <div class="burger-panel">
+          <a href="features.html" data-i18n="m.features">Features</a>
+          <a href="download.html" data-i18n="m.download">Download</a>
+          <a href="developers.html" data-i18n="m.dev">Overview</a>
+          <a href="docs.html" data-i18n="m.docs">Docs hub</a>
+          <a href="about.html" data-i18n="nav.about">About</a>
+          <a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases" target="_blank" rel="noopener" data-i18n="m.releases">Releases</a>
+          <a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next" target="_blank" rel="noopener" data-i18n="m.source">Source code</a>
         </div>
-    </footer>
+      </details>
+    </div>
+  </nav>
 
-    <!-- mdui 2.0 JS -->
-    <script src="https://unpkg.com/mdui@2/mdui.global.js"></script>
+  <div class="wrap dl-console">
+    <div class="dl-main">
+      <h1 class="dl-title"><span class="ico i-automate"><img src="assets/icon-automate.webp" alt=""><i></i></span><span data-i18n="dl.h1">Download</span></h1>
+      <p class="dl-lead" data-i18n="dl.lead">Windows 10/11, free and open source, no account. Pick a channel; this page tests every download route and selects the fastest one for your network.</p>
 
-    <script>
-        // 侧边抽屉控制
-        function toggleDrawer() {
-            const drawer = document.getElementById('drawer');
-            drawer.open = !drawer.open;
-        }
+      <div class="chan" role="radiogroup" aria-label="Release channel" data-i18n-aria="dl.chan.label">
+        <label class="chan-opt"><input type="radio" name="dl-channel" value="stable" class="sr-only"><span class="chan-name" data-i18n="dl.chan.stable">Stable</span><span class="chan-ver">1.0.2026</span></label>
+        <label class="chan-opt"><input type="radio" name="dl-channel" value="beta" class="sr-only" checked><span class="chan-name" data-i18n="dl.chan.beta">Beta</span><span class="chan-ver">2.0.0-beta2</span></label>
+      </div>
+      <p class="dl-chan-note" id="dl-chan-note">2.0.0-beta2, released Aug 22, 2026. Features, settings and extension formats may change; not recommended for critical use.</p>
 
-        // 主题切换
-        function toggleTheme() {
-            const currentTheme = mdui.getTheme();
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            mdui.setTheme(newTheme);
+      <a class="dl-go" id="dl-go" href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases/download/v2.0.0-beta.2/LittleTreeWallpaper-win-x64-Setup-2.0.0-beta2.exe" target="_blank" rel="noopener">
+        <span class="dl-go-label" data-i18n="dl.go">Download for Windows</span>
+        <span class="dl-go-meta" id="dl-go-meta">LittleTreeWallpaper-win-x64-Setup-2.0.0-beta2.exe · 28.5 MB</span>
+      </a>
+      <p class="dl-via" id="dl-via">via github.com</p>
+      <p class="dl-more">
+        <a class="dl-all" href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases" target="_blank" rel="noopener" data-i18n="dl.all">All releases and changelogs</a>
+        <a class="dl-all" href="legacy.html" data-i18n="m.legacy">Older versions</a>
+      </p>
+    </div>
 
-            // 更新图标
-            const themeIcon = document.getElementById('theme-toggle');
-            themeIcon.setAttribute('icon', newTheme === 'light' ? 'brightness_3' : 'brightness_7');
+    <aside class="dl-routes" aria-labelledby="dl-routes-title">
+      <div class="dl-routes-head">
+        <h2 class="dl-routes-title" id="dl-routes-title" data-i18n="dl.routes.title">Download routes</h2>
+        <span class="dl-routes-actions">
+          <button type="button" class="dl-link" id="dl-auto" hidden data-i18n="dl.routes.auto">Use automatic</button>
+          <button type="button" class="dl-link" id="dl-retest" data-i18n="dl.routes.retest">Re-test</button>
+        </span>
+      </div>
+      <p class="dl-status" id="dl-status" role="status">Route testing needs JavaScript. The button above downloads from GitHub.</p>
 
-            // 显示提示
-            mdui.snackbar({
-                message: `已切换到${newTheme === 'light' ? '浅色' : '深色'}主题`,
-                position: 'top'
-            });
-        }
+      <ul class="route-list" id="route-list" role="radiogroup" aria-label="Download routes" data-i18n-aria="dl.routes.title">
+        <li><label class="route" data-id="github" data-host="github.com" data-prefix="">
+          <input type="radio" name="dl-route" value="github" class="sr-only" checked>
+          <span class="route-dot" aria-hidden="true"></span>
+          <span class="route-main"><span class="route-name">GitHub</span><span class="route-tag" data-i18n="dl.tag.official">Official</span><span class="route-badge" data-i18n="dl.routes.best">Fastest</span><span class="route-host">github.com</span></span>
+          <span class="route-metrics"><span class="route-lat">—</span><span class="route-sub"></span></span>
+          <span class="route-bar" aria-hidden="true"><i></i></span>
+        </label></li>
+        <li><label class="route" data-id="ghp" data-host="gh-proxy.org" data-prefix="https://gh-proxy.org/">
+          <input type="radio" name="dl-route" value="ghp" class="sr-only">
+          <span class="route-dot" aria-hidden="true"></span>
+          <span class="route-main"><span class="route-name">gh-proxy</span><span class="route-tag" data-i18n="dl.tag.cn">China mirror</span><span class="route-badge" data-i18n="dl.routes.best">Fastest</span><span class="route-slow" data-i18n="dl.routes.slow">Slow</span><span class="route-host">gh-proxy.org</span></span>
+          <span class="route-metrics"><span class="route-lat">—</span><span class="route-sub"></span></span>
+          <span class="route-bar" aria-hidden="true"><i></i></span>
+        </label></li>
+        <li><label class="route" data-id="cdn" data-host="cdn.gh-proxy.org" data-prefix="https://cdn.gh-proxy.org/">
+          <input type="radio" name="dl-route" value="cdn" class="sr-only">
+          <span class="route-dot" aria-hidden="true"></span>
+          <span class="route-main"><span class="route-name">gh-proxy CDN</span><span class="route-tag" data-i18n="dl.tag.cn">China mirror</span><span class="route-badge" data-i18n="dl.routes.best">Fastest</span><span class="route-slow" data-i18n="dl.routes.slow">Slow</span><span class="route-host">cdn.gh-proxy.org</span></span>
+          <span class="route-metrics"><span class="route-lat">—</span><span class="route-sub"></span></span>
+          <span class="route-bar" aria-hidden="true"><i></i></span>
+        </label></li>
+        <li><label class="route" data-id="axis" data-host="axisnow.gh-proxy.org" data-prefix="https://axisnow.gh-proxy.org/">
+          <input type="radio" name="dl-route" value="axis" class="sr-only">
+          <span class="route-dot" aria-hidden="true"></span>
+          <span class="route-main"><span class="route-name">gh-proxy AxisNow</span><span class="route-tag" data-i18n="dl.tag.cn">China mirror</span><span class="route-badge" data-i18n="dl.routes.best">Fastest</span><span class="route-slow" data-i18n="dl.routes.slow">Slow</span><span class="route-host">axisnow.gh-proxy.org</span></span>
+          <span class="route-metrics"><span class="route-lat">—</span><span class="route-sub"></span></span>
+          <span class="route-bar" aria-hidden="true"><i></i></span>
+        </label></li>
+        <li><label class="route" data-id="xmly" data-host="gh.xmly.dev" data-prefix="https://gh.xmly.dev/">
+          <input type="radio" name="dl-route" value="xmly" class="sr-only">
+          <span class="route-dot" aria-hidden="true"></span>
+          <span class="route-main"><span class="route-name">xmly</span><span class="route-tag" data-i18n="dl.tag.cn">China mirror</span><span class="route-badge" data-i18n="dl.routes.best">Fastest</span><span class="route-slow" data-i18n="dl.routes.slow">Slow</span><span class="route-host">gh.xmly.dev</span></span>
+          <span class="route-metrics"><span class="route-lat">—</span><span class="route-sub"></span></span>
+          <span class="route-bar" aria-hidden="true"><i></i></span>
+        </label></li>
+      </ul>
 
-        // 显示下载对话框
-        function showDownloadDialog(version) {
-            const dialog = mdui.dialog({
-                headline: `下载 ${version} 版本`,
-                body: `
-                    <div style="text-align: center; padding: 24px;">
-                        <div style="margin-bottom: 24px;">
-                            <mdui-icon class="platform-icon" name="download" style="font-size: 64px; color: var(--mdui-color-primary);"></mdui-icon>
-                        </div>
-                        <p class="mdui-typo-body-large" style="margin-bottom: 32px;">
-                            选择您的平台进行下载
-                        </p>
-                        <div style="display: flex; flex-direction: column; gap: 16px; max-width: 400px; margin: 0 auto;">
-                            <mdui-button variant="filled" onclick="downloadFile('windows', '${version}')" icon="desktop_windows">
-                                Windows 版
-                            </mdui-button>
-                            <mdui-button variant="filled" onclick="downloadFile('macos', '${version}')" icon="desktop_mac">
-                                macOS 版
-                            </mdui-button>
-                            <mdui-button variant="filled" onclick="downloadFile('linux', '${version}')" icon="computer">
-                                Linux 版
-                            </mdui-button>
-                            <mdui-button variant="outlined" href="https://github.com/your-repo/releases" target="_blank" icon="code">
-                                Python 源码
-                            </mdui-button>
-                        </div>
-                        <div style="margin-top: 24px;">
-                            <mdui-button variant="text" onclick="this.parentElement.parentElement.parentElement.parentElement.close()">
-                                取消
-                            </mdui-button>
-                        </div>
-                    </div>
-                `,
-                closeOnEsc: true,
-                closeOnOverlayClick: true
-            });
-        }
+      <div class="dl-region">
+        <span data-i18n="dl.region.label">Region</span>
+        <span class="seg" role="radiogroup" aria-label="Region" data-i18n-aria="dl.region.label">
+          <label><input type="radio" name="dl-region" value="cn" class="sr-only"><span data-i18n="dl.region.cn">Mainland China</span></label>
+          <label><input type="radio" name="dl-region" value="intl" class="sr-only" checked><span data-i18n="dl.region.intl">Elsewhere</span></label>
+        </span>
+        <span class="dl-region-hint" id="dl-region-hint">Detected from the browser time zone</span>
+      </div>
+      <p class="dl-method" data-i18n="dl.method">How it is measured: three latency probes per route, plus a 256 KB test transfer for each mirror, about 1 MB in total. Nothing is stored. A browser cannot measure GitHub's speed, so GitHub is judged by latency and region.</p>
+    </aside>
+  </div>
+</header>
 
-        // 下载文件
-        function downloadFile(platform, version) {
-            // 模拟下载过程
-            const snackbar = mdui.snackbar({
-                message: `正在准备 ${platform.toUpperCase()} ${version} 版本的下载...`,
-                position: 'top',
-                autoCloseDelay: 3000
-            });
+<main class="dl-body">
+  <div class="wrap dl-cols">
+    <nav class="dl-side" aria-label="On this page" data-i18n-aria="dl.nav.label">
+      <a href="#verify" data-i18n="dl.nav.verify">Verify</a>
+      <a href="#platforms" data-i18n="dl.nav.platforms">Platforms</a>
+      <a href="#source" data-i18n="dl.nav.source">From source</a>
+      <a href="#updates" data-i18n="dl.nav.updates">In-app updates</a>
+    </nav>
 
-            // 模拟下载链接
-            setTimeout(() => {
-                const link = document.createElement('a');
-                link.href = `https://github.com/your-repo/releases/download/v${version}/LittleTreeWallpaper-${platform}-v${version}.zip`;
-                link.download = `LittleTreeWallpaper-${platform}-v${version}.zip`;
-                link.target = '_blank';
-                link.click();
+    <div class="dl-content">
+      <section class="dl-sec" id="verify">
+        <p class="eyebrow" data-i18n="dl.s1.eyebrow">Verify</p>
+        <h2 class="h2" data-i18n="dl.s1.title">Check the file after downloading</h2>
+        <p class="lead" data-i18n="dl.s1.lead">Mirrors are operated by third parties. Compare the SHA-256 of the file you downloaded with the value below, which comes from the same update feed the app uses.</p>
+        <dl class="dl-spec">
+          <div><dt data-i18n="dl.spec.ver">Version</dt><dd id="v-ver">2.0.0-beta2 · Aug 22, 2026</dd></div>
+          <div><dt data-i18n="dl.spec.file">File</dt><dd id="v-file">LittleTreeWallpaper-win-x64-Setup-2.0.0-beta2.exe</dd></div>
+          <div><dt data-i18n="dl.spec.size">Size</dt><dd id="v-size">28.5 MB</dd></div>
+          <div><dt data-i18n="dl.spec.sha">SHA-256</dt><dd><code id="v-sha">d892358fc91a744f9e485374815e6a60694c31ce3ca95b378b6e9315a4973eca</code><button type="button" class="dl-copy" id="v-copy" data-i18n="dl.copy">Copy</button></dd></div>
+          <div><dt data-i18n="dl.spec.notes">Release notes</dt><dd><a id="v-notes" href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases/tag/v2.0.0-beta.2" target="_blank" rel="noopener">v2.0.0-beta.2</a></dd></div>
+        </dl>
+        <pre class="code" id="v-cmd">Get-FileHash ".\LittleTreeWallpaper-win-x64-Setup-2.0.0-beta2.exe" -Algorithm SHA256</pre>
+        <p class="dl-fine"><span data-i18n="dl.s1.fine">The file name and the hash follow the channel selected above. The command prints the hash of the file in the current folder.</span> <span id="v-src"></span></p>
+      </section>
 
-                mdui.snackbar({
-                    message: '下载已开始，请查看浏览器下载栏',
-                    position: 'top'
-                });
-            }, 1500);
-        }
+      <section class="dl-sec" id="platforms">
+        <p class="eyebrow" data-i18n="dl.s2.eyebrow">Platform support</p>
+        <h2 class="h2" data-i18n="dl.s2.title">What works where</h2>
+        <p class="lead" data-i18n="dl.s2.lead">Releases and testing currently focus on Windows. Linux offers adaptations for GNOME, KDE Plasma, XFCE, Cinnamon, MATE, Deepin, LXQt/LXDE, Hyprland, Sway and others, but real-world results depend on the desktop environment, display server and installed tools.</p>
+        <div class="table-scroll">
+          <table class="table">
+            <thead><tr><th data-i18n="dl.th1">Platform</th><th data-i18n="dl.th2">Static wallpaper</th><th data-i18n="dl.th3">Core management</th><th data-i18n="dl.th4">Dynamic desktop</th><th data-i18n="dl.th5">Notes</th></tr></thead>
+            <tbody>
+              <tr><td data-i18n="dl.r1c1">Windows 10/11</td><td data-i18n="dl.r1c2">Supported</td><td data-i18n="dl.r1c3">Supported</td><td data-i18n="dl.r1c4">Experimental</td><td data-i18n="dl.r1c5">Most complete; the dynamic desktop relies on Explorer WorkerW</td></tr>
+              <tr><td data-i18n="dl.r2c1">macOS</td><td data-i18n="dl.r2c2">Code support</td><td data-i18n="dl.r2c3">In principle</td><td data-i18n="dl.r2c4">Not supported</td><td data-i18n="dl.r2c5">Verify AppKit integration and system permissions yourself when running from source or packaging</td></tr>
+              <tr><td data-i18n="dl.r3c1">Linux</td><td data-i18n="dl.r3c2">Partial</td><td data-i18n="dl.r3c3">In principle</td><td data-i18n="dl.r3c4">Not supported</td><td data-i18n="dl.r3c5">Static wallpaper depends on the desktop environment and tools such as gsettings and feh</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="dl-fine" data-i18n="dl.s2.note">Online wallpapers, search, web sniffing and AI image generation need a network connection; availability depends on the corresponding third-party services.</p>
+      </section>
 
-        // 镜像下载
-        function downloadMirror(platform, version) {
-            mdui.snackbar({
-                message: `正在跳转到镜像下载 ${platform.toUpperCase()} ${version} 版本...`,
-                position: 'top',
-                autoCloseDelay: 3000
-            });
+      <section class="dl-sec" id="source">
+        <p class="eyebrow" data-i18n="dl.s3.eyebrow">From source</p>
+        <h2 class="h2" data-i18n="dl.s3.title">Build it yourself</h2>
+        <p class="lead" data-i18n="dl.s3.lead">You need Python 3.12 or later, Node.js 20 or later with npm, and uv (recommended). The Windows dynamic desktop needs Windows 10/11 with a working Explorer desktop. Run all commands from the repository root.</p>
+        <ol class="steps">
+          <li><div><span data-i18n="dl.st1">Clone the repository.</span><pre class="code">git clone https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next.git
+cd Little-Tree-Wallpaper-Next</pre></div></li>
+          <li><div><span data-i18n="dl.st2">Install and build the frontend.</span><pre class="code">npm install --prefix frontend
+npm run build --prefix frontend</pre></div></li>
+          <li><div><span data-i18n="dl.st3">Install the backend dependencies. Without uv, create a virtual environment and install from backend/requirements.txt.</span><pre class="code">uv sync --project backend --group dev --no-install-project</pre></div></li>
+          <li><div><span data-i18n="dl.st4">Start the app. The backend picks a random free port on 127.0.0.1 and then opens the LumiView application window. A standalone frontend dev server cannot replace the desktop entry, because most features depend on the local backend API.</span><pre class="code">uv run --project backend --no-sync python -m backend.main</pre></div></li>
+        </ol>
+      </section>
 
-            setTimeout(() => {
-                const link = document.createElement('a');
-                link.href = `https://mirror.example.com/littletree/${version}/LittleTreeWallpaper-${platform}-v${version}.zip`;
-                link.target = '_blank';
-                link.click();
-            }, 1000);
-        }
+      <section class="dl-sec" id="updates">
+        <p class="eyebrow" data-i18n="dl.s4.eyebrow">In-app updates</p>
+        <h2 class="h2" data-i18n="dl.s4.title">The app updates through the same routes</h2>
+        <div class="prose"><p data-i18n="dl.s4.p1">Little Tree Wallpaper checks the same update feed for new versions. Downloads can go through GitHub or one of the mirrors listed above; the channel and the mirror are chosen in Settings.</p></div>
+      </section>
+    </div>
+  </div>
+</main>
 
-        // 初始化主题
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        mdui.setTheme(savedTheme);
-        const themeIcon = document.getElementById('theme-toggle');
-        themeIcon.setAttribute('icon', savedTheme === 'light' ? 'brightness_3' : 'brightness_7');
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="30" height="30"><span data-i18n="brand">Little Tree Wallpaper</span></a>
+        <p data-i18n="foot.tagline">Open source desktop wallpaper manager for Windows 10/11.</p>
+      </div>
+      <div>
+        <h4 data-i18n="nav.product">Product</h4>
+        <ul>
+          <li><a href="features.html" data-i18n="m.features">Features</a></li>
+          <li><a href="download.html" data-i18n="m.download">Download</a></li>
+          <li><a href="legacy.html" data-i18n="m.legacy">Older versions</a></li>
+          <li><a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases" target="_blank" rel="noopener" data-i18n="m.releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav.dev">Developers</h4>
+        <ul>
+          <li><a href="developers.html" data-i18n="m.dev">Overview</a></li>
+          <li><a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/plugin/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/plugin/" target="_blank" rel="noopener" data-i18n="m.plugin">Plugin development</a></li>
+          <li><a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/theme/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/theme/" target="_blank" rel="noopener" data-i18n="m.theme">Theme system</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav.docs">Docs</h4>
+        <ul>
+          <li><a href="docs.html" data-i18n="m.docs">Docs hub</a></li>
+          <li><a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/user/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/user/" target="_blank" rel="noopener" data-i18n="m.guide">User guide</a></li>
+          <li><a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/" target="_blank" rel="noopener" data-i18n="m.home">Documentation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav.about">About</h4>
+        <ul>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/issues" target="_blank" rel="noopener" data-i18n="m.issues">Issue tracker</a></li>
+          <li><a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next" target="_blank" rel="noopener" data-i18n="m.source">Source code</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="foot.license">© 2026 Little Tree Studio. Licensed under AGPL-3.0.</span>
+      <span data-i18n="foot.beta">Version 2.0 is in beta and not recommended for critical production use.</span>
+    </div>
+  </div>
+</footer>
 
-        // 保存主题设置
-        window.addEventListener('themechange', function (e) {
-            localStorage.setItem('theme', e.detail.theme);
-        });
-
-        // 页面加载完成后的初始化
-        document.addEventListener('DOMContentLoaded', function () {
-            // 显示欢迎消息
-            setTimeout(() => {
-                mdui.snackbar({
-                    message: '欢迎来到小树壁纸下载中心！',
-                    position: 'top',
-                    autoCloseDelay: 3000
-                });
-            }, 1000);
-
-            // 平滑滚动
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                });
-            });
-        });
-    </script>
+<script src="assets/site.js" defer></script>
+<script src="assets/download.js" defer></script>
 </body>
-
 </html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-title="dev.title" data-desc="dev.desc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developers — Little Tree Wallpaper</title>
+<meta name="description" content="Build plugins, themes and wallpaper sources for Little Tree Wallpaper Next, and publish them to the resource store.">
+<meta name="theme-color" content="#F0E4E6">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preload" href="fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="pal-explore">
+
+<header class="hero hero--page">
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  1.4 1.4 1.4 0 -1.1"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain)"/>
+  </svg>
+
+  <nav class="nav" aria-label="Main" data-i18n-aria="nav.label">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="30" height="30"><span data-i18n="brand">Little Tree Wallpaper</span></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <details class="menu">
+          <summary><span data-i18n="nav.product">Product</span><svg class="chev" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.75 8.5 10.75l4-4"/></svg></summary>
+          <div class="menu-panel">
+            <a href="features.html" data-i18n="m.features">Features</a>
+            <a href="download.html" data-i18n="m.download">Download</a>
+            <a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases" target="_blank" rel="noopener" data-i18n="m.releases">Releases</a>
+            <a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next" target="_blank" rel="noopener" data-i18n="m.source">Source code</a>
+          </div>
+        </details>
+        <details class="menu">
+          <summary><span data-i18n="nav.dev">Developers</span><svg class="chev" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.75 8.5 10.75l4-4"/></svg></summary>
+          <div class="menu-panel">
+            <a href="developers.html" data-i18n="m.dev">Overview</a>
+            <a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/plugin/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/plugin/" target="_blank" rel="noopener" data-i18n="m.plugin">Plugin development</a>
+            <a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/theme/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/theme/" target="_blank" rel="noopener" data-i18n="m.theme">Theme system</a>
+            <a data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/source/" target="_blank" rel="noopener" data-i18n="m.sources">Wallpaper sources</a>
+          </div>
+        </details>
+        <details class="menu">
+          <summary><span data-i18n="nav.docs">Docs</span><svg class="chev" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.75 8.5 10.75l4-4"/></svg></summary>
+          <div class="menu-panel">
+            <a href="docs.html" data-i18n="m.docs">Docs hub</a>
+            <a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/user/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/user/" target="_blank" rel="noopener" data-i18n="m.guide">User guide</a>
+            <a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/" target="_blank" rel="noopener" data-i18n="m.home">Documentation</a>
+          </div>
+        </details>
+        <a class="nav-link" href="about.html" data-i18n="nav.about">About</a>
+      </div>
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <a class="cta" href="download.html" data-i18n="cta">Download</a>
+      <details class="burger">
+        <summary aria-label="Menu" data-i18n-aria="nav.menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.5 7.5h15M4.5 12h15M4.5 16.5h15"/></svg></summary>
+        <div class="burger-panel">
+          <a href="features.html" data-i18n="m.features">Features</a>
+          <a href="download.html" data-i18n="m.download">Download</a>
+          <a href="developers.html" data-i18n="m.dev">Overview</a>
+          <a href="docs.html" data-i18n="m.docs">Docs hub</a>
+          <a href="about.html" data-i18n="nav.about">About</a>
+          <a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases" target="_blank" rel="noopener" data-i18n="m.releases">Releases</a>
+          <a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next" target="_blank" rel="noopener" data-i18n="m.source">Source code</a>
+        </div>
+      </details>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <h1 class="headline headline--page"><span class="line1"><span class="ico i-explore"><img src="assets/icon-explore.webp" alt=""><i></i></span><span data-i18n="dev.h1a">Extend</span></span><span class="line2" data-i18n="dev.h1b">Little Tree</span></h1>
+    <p class="lead" data-i18n="dev.lead">Plugins, themes and wallpaper sources are plain files. Write one, open a pull request, and it appears in the built-in store.</p>
+  </div>
+</header>
+
+<main class="page">
+  <div class="notch">
+    <svg class="notch-desk" viewBox="0 0 1440 62" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF6EF" d="M0 62 H1062 C1092 62 1098 54 1116 34 C1138 9 1146 1 1178 1 H1440 V62 Z"/></svg>
+    <svg class="notch-phone" viewBox="0 0 760 62" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF6EF" d="M0 62 H250 C292 62 300 54 324 34 C354 9 364 1 410 1 H760 V62 Z"/></svg>
+    <span class="hint" data-i18n="hint">↓ Scroll to learn more</span>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="dev.s1.eyebrow">Extension surfaces</p>
+      <h2 class="h2" data-i18n="dev.s1.title">Three ways to extend</h2>
+      <p class="lead" data-i18n="dev.s1.lead">Each extension type has its own file format, its own docs and its own entry in the store.</p>
+      <div class="grid grid--3">
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5v4M15 3.5v4"/><path d="M6.5 7.5h11v4a5.5 5.5 0 0 1-11 0v-4Z"/><path d="M12 17v3.5"/></svg></span>
+          <h3 data-i18n="dev.c1.t">Plugins (.ltp)</h3>
+          <p data-i18n="dev.c1.p">Extend pages, navigation, resource pages, theme variables and dynamic desktop widgets. A plugin is a Python package with a manifest, permissions, declarative UI and a lifecycle.</p>
+        </article>
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg></span>
+          <h3 data-i18n="dev.c2.t">Themes (.lttheme)</h3>
+          <p data-i18n="dev.c2.p">Customize light and dark semantic colors, the app background, fonts and custom CSS, with background media and font resources.</p>
+        </article>
+        <article class="card">
+          <span class="ico-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5Z"/></svg></span>
+          <h3 data-i18n="dev.c3.t">Wallpaper sources</h3>
+          <p data-i18n="dev.c3.p">Write a source that speaks protocol version 4 to add your own wallpaper provider. Source entries declare protocol_version and are installed from the store or from a file.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="dev.s2.eyebrow">Publish</p>
+      <h2 class="h2" data-i18n="dev.s2.title">Ship to the store</h2>
+      <p class="lead" data-i18n="dev.s2.lead">The built-in store reads index.json and TOML metadata from a store source. The official source is wallpaper.api.zsxiaoshu.cn, and a custom source can be configured in settings.</p>
+      <ol class="steps">
+        <li><div data-i18n="dev.st1">Fork the official resources repository, where themes, wallpaper sources and plugins are published.</div></li>
+        <li><div data-i18n="dev.st2">Add your entry TOML following the templates in the repository, plus its assets, and open a pull request.</div></li>
+        <li><div data-i18n="dev.st3">Once merged, the resource appears in the built-in store. Each entry needs a download address via download_path / download_url or assets, optionally with sha256 for install verification.</div></li>
+      </ol>
+      <div class="stores">
+        <a class="btn" href="https://github.com/shu-shu-1/Little-Tree-Wallpaper-Resources" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.5 8-4.5 4 4.5 4M15.5 8l4.5 4-4.5 4M13.5 5.5l-3 13"/></svg><span data-i18n="btn.store">Resource store</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="dev.s3.eyebrow">Documentation</p>
+      <h2 class="h2" data-i18n="dev.s3.title">Read before you build</h2>
+      <p class="lead" data-i18n="dev.s3.lead">Each surface has its own reference: plugins, themes, versioning and build tooling.</p>
+      <div class="grid">
+        <a class="card card--link" data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/plugin/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/plugin/" target="_blank" rel="noopener"><h3 data-i18n="dev.d1.t">Plugin development</h3><p data-i18n="dev.d1.p">The .ltp format, manifests, permissions, declarative UI, the Python lifecycle and packaging limits.</p></a>
+        <a class="card card--link" data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/theme/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/theme/" target="_blank" rel="noopener"><h3 data-i18n="dev.d2.t">Theme system</h3><p data-i18n="dev.d2.p">The .lttheme format, semantic colors, background media, font resources and custom CSS.</p></a>
+        <a class="card card--link" href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/blob/main/docs/VERSIONING.md" target="_blank" rel="noopener"><h3 data-i18n="dev.d3.t">Versioning spec</h3><p data-i18n="dev.d3.p">Version formats, comparison rules and release conventions for every kind of resource.</p></a>
+        <a class="card card--link" href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/blob/main/docs/TOOLING.md" target="_blank" rel="noopener"><h3 data-i18n="dev.d4.t">Tooling guide</h3><p data-i18n="dev.d4.p">Build metadata, the PyInstaller workflow and reproducible plugin packaging.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="dev.s4.eyebrow">Trust model</p>
+      <h2 class="h2" data-i18n="dev.s4.title">Say what your extension can access</h2>
+      <p class="lead" data-i18n="dev.s4.lead">Extensions are powerful because they are not sandboxed. State what yours accesses, and keep the code auditable.</p>
+      <ul class="notes">
+        <li><b data-i18n="dev.n1.t">Plugins run with user permissions</b><span data-i18n="dev.n1.p">Plugin Python code can access files, the network, processes and environment variables. There is no digital signing or publisher authentication today.</span></li>
+        <li><b data-i18n="dev.n2.t">Themes apply app-wide</b><span data-i18n="dev.n2.p">Theme CSS applies to the entire interface, and remote media or fonts may issue network requests.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="band">
+        <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+        <h2 class="h2" data-i18n="dev.band.title">Start with the developer docs</h2>
+        <p class="lead" data-i18n="dev.band.lead">The docs site covers the plugin API and the theme format.</p>
+        <div class="stores">
+          <a class="btn btn--primary" data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.5 8-4.5 4 4.5 4M15.5 8l4.5 4-4.5 4M13.5 5.5l-3 13"/></svg><span data-i18n="btn.devdocs">Developer docs</span></a>
+          <a class="btn" href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.5 8-4.5 4 4.5 4M15.5 8l4.5 4-4.5 4M13.5 5.5l-3 13"/></svg><span data-i18n="btn.source">Source code</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="30" height="30"><span data-i18n="brand">Little Tree Wallpaper</span></a>
+        <p data-i18n="foot.tagline">Open source desktop wallpaper manager for Windows 10/11.</p>
+      </div>
+      <div>
+        <h4 data-i18n="nav.product">Product</h4>
+        <ul>
+          <li><a href="features.html" data-i18n="m.features">Features</a></li>
+          <li><a href="download.html" data-i18n="m.download">Download</a></li>
+          <li><a href="legacy.html" data-i18n="m.legacy">Older versions</a></li>
+          <li><a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases" target="_blank" rel="noopener" data-i18n="m.releases">Releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav.dev">Developers</h4>
+        <ul>
+          <li><a href="developers.html" data-i18n="m.dev">Overview</a></li>
+          <li><a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/plugin/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/plugin/" target="_blank" rel="noopener" data-i18n="m.plugin">Plugin development</a></li>
+          <li><a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/dev/theme/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/dev/theme/" target="_blank" rel="noopener" data-i18n="m.theme">Theme system</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav.docs">Docs</h4>
+        <ul>
+          <li><a href="docs.html" data-i18n="m.docs">Docs hub</a></li>
+          <li><a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/user/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/user/" target="_blank" rel="noopener" data-i18n="m.guide">User guide</a></li>
+          <li><a data-href-en="https://docs.zsxiaoshu.cn/en/docs/wallpaper/" data-href-zh="https://docs.zsxiaoshu.cn/docs/wallpaper/" target="_blank" rel="noopener" data-i18n="m.home">Documentation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav.about">About</h4>
+        <ul>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/issues" target="_blank" rel="noopener" data-i18n="m.issues">Issue tracker</a></li>
+          <li><a href="https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next" target="_blank" rel="noopener" data-i18n="m.source">Source code</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="foot.license">© 2026 Little Tree Studio. Licensed under AGPL-3.0.</span>
+      <span data-i18n="foot.beta">Version 2.0 is in beta and not recommended for critical production use.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
